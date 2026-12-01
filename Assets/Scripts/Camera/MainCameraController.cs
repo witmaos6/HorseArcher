@@ -25,7 +25,6 @@ public class MainCameraController : MonoBehaviour
         if(!existRB)
         {
             Move();
-            
         }
     }
 
@@ -39,6 +38,7 @@ public class MainCameraController : MonoBehaviour
 
     void Move()
     {
+        // To do: 이동 제한 추가 필요
         Vector3 targetPosition = target.position;
         targetPosition.z = transform.position.z;
         transform.position = targetPosition;
