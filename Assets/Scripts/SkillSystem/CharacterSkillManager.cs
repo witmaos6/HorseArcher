@@ -4,12 +4,29 @@ using UnityEngine;
 public sealed class CharacterSkillManager : MonoBehaviour
 {
     private readonly Dictionary<SkillID, SkillInstance> skills = new();
+    private SkillContext context;
+
+    private void Awake()
+    {
+        context = new SkillContext(transform);
+    }
+
+    private void OnDestroy()
+    {
+        foreach (SkillInstance skill in skills.Values)
+        {
+            if (skill.Executor != null)
+                Destroy(skill.Executor);
+        }
+
+        skills.Clear();
+    }
 
     public bool GiveSkill(SkillEntry entry)
     {
         if (entry == null)
         {
-            Debug.LogError("등록할 SkillEntry가 null입니다.", this);
+            Debug.LogError("SkillEntry is null.", this);
             return false;
         }
 
@@ -17,7 +34,7 @@ public sealed class CharacterSkillManager : MonoBehaviour
 
         if (skills.ContainsKey(id))
         {
-            Debug.LogError($"중복 SkillID 등록: {id}", this);
+            Debug.LogError($"already exist SkillID : {id}", this);
             return false;
         }
 
@@ -25,7 +42,7 @@ public sealed class CharacterSkillManager : MonoBehaviour
 
         if (instance == null)
         {
-            Debug.LogError($"SkillInstance 생성에 실패했습니다. SkillID: {id}", this);
+            Debug.LogError($"Create Failed SkillInstance . SkillID: {id}", this);
             return false;
         }
 
@@ -33,13 +50,21 @@ public sealed class CharacterSkillManager : MonoBehaviour
         return true;
     }
 
+    public bool IsActive(SkillID id)
+    {
+        if(!TryGetSkill(id, out SkillInstance instance))
+        {
+            return false;
+        }
+        return instance.IsActivate();
+    }
+
     public bool TryActivateSkill(SkillID id)
     {
         if (!TryGetSkill(id, out SkillInstance instance))
             return false;
 
-        instance.Activate(this);
-        return true;
+        return instance.Activate(context);
     }
 
     public bool InputPressed(SkillID id)
@@ -47,7 +72,7 @@ public sealed class CharacterSkillManager : MonoBehaviour
         if (!TryGetSkill(id, out SkillInstance instance))
             return false;
 
-        instance.InputPressed(this);
+        instance.InputPressed(context);
         return true;
     }
 
@@ -56,7 +81,7 @@ public sealed class CharacterSkillManager : MonoBehaviour
         if (!TryGetSkill(id, out SkillInstance instance))
             return false;
 
-        instance.InputReleased(this);
+        instance.InputReleased(context);
         return true;
     }
 
@@ -65,7 +90,7 @@ public sealed class CharacterSkillManager : MonoBehaviour
         if (skills.TryGetValue(id, out instance))
             return true;
 
-        Debug.LogWarning($"등록되지 않은 SkillID 요청: {id}", this);
+        Debug.LogWarning($"Not exist SkillID: {id}", this);
         return false;
     }
 

@@ -94,7 +94,12 @@ public class PlayerCharacterController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(state == State.Dead)
+        Move();
+    }
+
+    void Move()
+    {
+        if (state == State.Dead)
         {
             rb.linearVelocity = Vector3.zero;
             return;

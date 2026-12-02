@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: PlayerSkillList
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSkillList
   skills:
-  - skillID:
-      value: 0
-    definition: {fileID: 11400000, guid: 6845d49e6ef70704b9a76defde314709, type: 2}
-    executor: {fileID: 11400000, guid: bae98b55215182e47b225243fcbf331f, type: 2}
+  - skill:
+      skillID:
+        value: 0
+      definition: {fileID: 11400000, guid: 6845d49e6ef70704b9a76defde314709, type: 2}
+      executor: {fileID: 11400000, guid: bae98b55215182e47b225243fcbf331f, type: 2}
+    input: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

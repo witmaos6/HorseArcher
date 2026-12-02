@@ -25,21 +25,54 @@ public sealed class SkillInstance
         if (entry == null)
             return null;
 
-        return new SkillInstance(entry.Definition, entry.Executor);
+        if (entry.Definition == null || entry.Executor == null)
+            return null;
+
+        SkillExecutor runtimeExecutor = UnityEngine.Object.Instantiate(entry.Executor);
+        runtimeExecutor.name = $"{entry.Executor.name} (Runtime)";
+
+        return new SkillInstance(entry.Definition, runtimeExecutor);
     }
 
-    public void Activate(CharacterSkillManager manager)
+    public bool IsActivate()
     {
-        Executor.ActivateSkill(Definition, State, manager);
+        return State.IsActive;
     }
 
-    public void InputPressed(CharacterSkillManager manager)
+    public bool Activate(SkillContext context)
     {
-        Executor.InputPressed(Definition, State, manager);
+        if (!State.TryBegin())
+            return false;
+
+        try
+        {
+            Executor.ActivateSkill(Definition, State, context);
+            return true;
+        }
+        catch
+        {
+            State.End();
+            throw;
+        }
     }
 
-    public void InputReleased(CharacterSkillManager manager)
+    public void InputPressed(SkillContext context)
     {
-        Executor.InputReleased(Definition, State, manager);
+        if (State.IsActive)
+            Executor.InputPressed(Definition, State, context);
+    }
+
+    public void InputReleased(SkillContext context)
+    {
+        if (State.IsActive)
+            Executor.InputReleased(Definition, State, context);
+    }
+
+    public void EndSkill(SkillContext context)
+    {
+        if (!State.IsActive)
+            return;
+
+        Executor.EndSkill(Definition, State, context);
     }
 }

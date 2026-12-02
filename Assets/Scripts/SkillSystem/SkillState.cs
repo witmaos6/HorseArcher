@@ -7,6 +7,22 @@ public class SkillState
 
     public bool IsOnCooldown => CurrentCooldown > 0f;
 
+    public bool IsActive { get; private set; }
+
+    public bool TryBegin()
+    {
+        if (IsActive)
+            return false;
+
+        IsActive = true;
+        return true;
+    }
+
+    public void End()
+    {
+        IsActive = false;
+    }
+
     public void StartCooldown(float duration)
     {
         CurrentCooldown = Math.Max(0f, duration);
