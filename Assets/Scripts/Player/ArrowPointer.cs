@@ -17,6 +17,8 @@ public class ArrowPointer : MonoBehaviour
     void LateUpdate()
     {
         Move();
+
+        // To do: 게이지 기능 구현
     }
 
     void Move()

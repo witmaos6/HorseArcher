@@ -19,6 +19,17 @@ public abstract class SkillExecutor : ScriptableObject
         SkillContext context)
     { }
 
+    protected bool CommitCooldown(
+        SkillDefinition definition,
+        SkillState state)
+    {
+        if (definition == null || state == null || state.IsOnCooldown)
+            return false;
+
+        state.StartCooldown(definition.Cooldown);
+        return true;
+    }
+
     public void EndSkill(
         SkillDefinition definition,
         SkillState state,

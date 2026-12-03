@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3781058925907870246}
   - component: {fileID: 5805270561346990934}
   - component: {fileID: -980702024296047948}
+  - component: {fileID: 1416317494743131337}
   m_Layer: 6
   m_Name: ArrowPointer
   m_TagString: Untagged
@@ -106,3 +107,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ArrowPointer
   parent: {fileID: 0}
   angleOffset: 270
+--- !u!114 &1416317494743131337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7897791580615164902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7942e3feeda592d419c89e70a0234b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TransformProvider
+  requestEvent: {fileID: 11400000, guid: b4beda4cdf513754cb3a2edfda48fb6e, type: 2}
+  value: {fileID: 0}

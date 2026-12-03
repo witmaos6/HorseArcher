@@ -15,3 +15,9 @@ MonoBehaviour:
   cooldown: 1
   damage: 10
   clip: {fileID: 7400000, guid: 0d761e199fda6624696af5780e72e3d5, type: 2}
+  arrowPointerRequestEvent: {fileID: 11400000, guid: b4beda4cdf513754cb3a2edfda48fb6e, type: 2}
+  castSize: {x: 1.2, y: 0.2}
+  castDistance: 10
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 256

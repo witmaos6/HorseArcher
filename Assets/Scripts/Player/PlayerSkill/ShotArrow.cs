@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.UI.Image;
 
 [CreateAssetMenu(fileName = "ShotArrow", menuName = "Skills/Skill Executor/ShotArrow")]
 public class ShotArrow : SkillExecutor
@@ -9,18 +10,26 @@ public class ShotArrow : SkillExecutor
 
     public override void ActivateSkill(SkillDefinition definition, SkillState state, SkillContext context)
     {
+        if (!CommitCooldown(definition, state))
+        {
+            EndSkill(definition, state, context);
+            return;
+        }
+
         if (definition is not ShotArrowDefinition shotArrowDefinition)
         {
             Debug.LogError($"Expected ShotArrowDefinition, got {definition?.GetType().Name}");
+            EndSkill(definition, state, context);
             return;
         }
 
         Transform skillOwner = context.Transform;
-        AnimationClip clip = shotArrowDefinition.clip;
+        AnimationClip clip = shotArrowDefinition.Clip;
 
         if (!SkillUtility.TryGetAnimator(skillOwner, clip, out playingAnimator))
         {
             Debug.LogWarning($"'{clip.name}'을 재생할 Animator를 찾지 못했습니다.", skillOwner);
+            EndSkill(definition, state, context);
             return;
         }
 
@@ -33,6 +42,37 @@ public class ShotArrow : SkillExecutor
 
     public override void InputReleased(SkillDefinition definition, SkillState state, SkillContext context)
     {
+        if (definition is not ShotArrowDefinition shotArrowDefinition)
+        {
+            Debug.LogError($"Expected ShotArrowDefinition, got {definition?.GetType().Name}");
+            EndSkill(definition, state, context);
+            return;
+        }
+        
+        if(!GameEventManager.Raise(shotArrowDefinition.ArrowPointerRequestEvent, out Transform arrowPointerTransform))
+        {
+            Debug.LogWarning("ArrowPointer Transform Provider가 없습니다.");
+            EndSkill(definition, state, context);
+            return;
+        }
+
+        Vector2 skillOwnerPosition = context.Transform.position;
+        Vector2 direction = ((Vector2)arrowPointerTransform.position - skillOwnerPosition).normalized;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        RaycastHit2D hit = Physics2D.BoxCast(skillOwnerPosition, shotArrowDefinition.CastSize, angle, direction, shotArrowDefinition.CastDistance, shotArrowDefinition.TargetLayers);
+        if(hit.collider != null)
+        {
+            HealthPoint hp = hit.collider.GetComponent<HealthPoint>();
+            if (hp != null)
+            {
+                hp.TakeDamage(shotArrowDefinition.Damage);
+            }
+        }
+
+        DrawLine.DrawBoxCast2D(skillOwnerPosition, shotArrowDefinition.CastSize, angle, direction, shotArrowDefinition.CastDistance, Color.red, 1f);
+
+        // to do: 발사 후 애니메이션 재생 후 완료 시 EndSkill 호출
         EndSkill(definition, state, context);
     }
 
