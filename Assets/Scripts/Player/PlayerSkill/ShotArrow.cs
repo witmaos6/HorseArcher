@@ -1,5 +1,4 @@
 using UnityEngine;
-using static UnityEngine.UI.Image;
 
 [CreateAssetMenu(fileName = "ShotArrow", menuName = "Skills/Skill Executor/ShotArrow")]
 public class ShotArrow : SkillExecutor
@@ -8,9 +7,12 @@ public class ShotArrow : SkillExecutor
     private int previousStateHash;
     private float previousNormalizedTime;
 
+    ChargeFeatureDefinition chargeFeatureDefinition;
+    ChargeFeatureState chargeFeatureState;
+
     public override void ActivateSkill(SkillDefinition definition, SkillState state, SkillContext context)
     {
-        if (!CommitCooldown(definition, state))
+        if (IsOnCooldown(definition, state))
         {
             EndSkill(definition, state, context);
             return;
@@ -32,6 +34,20 @@ public class ShotArrow : SkillExecutor
             EndSkill(definition, state, context);
             return;
         }
+
+        if(!state.TryGetFeature(out chargeFeatureState))
+        {
+            EndSkill(definition, state, context);
+            return;
+        }
+
+        if(!definition.TryGetFeature(out chargeFeatureDefinition))
+        {
+            EndSkill(definition, state, context);
+            return;
+        }
+
+        chargeFeatureState.StartCharge(chargeFeatureDefinition.maxChargeTime);
 
         AnimatorStateInfo currentState = playingAnimator.GetCurrentAnimatorStateInfo(0);
         previousStateHash = currentState.fullPathHash;
@@ -56,22 +72,30 @@ public class ShotArrow : SkillExecutor
             return;
         }
 
+        if (chargeFeatureDefinition == null || chargeFeatureState == null)
+            return;
+
         Vector2 skillOwnerPosition = context.Transform.position;
         Vector2 direction = ((Vector2)arrowPointerTransform.position - skillOwnerPosition).normalized;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
+        // To do: 풀 차징 시 오버랩 히트박스가 되도록 변경
         RaycastHit2D hit = Physics2D.BoxCast(skillOwnerPosition, shotArrowDefinition.CastSize, angle, direction, shotArrowDefinition.CastDistance, shotArrowDefinition.TargetLayers);
         if(hit.collider != null)
         {
             HealthPoint hp = hit.collider.GetComponent<HealthPoint>();
             if (hp != null)
             {
-                hp.TakeDamage(shotArrowDefinition.Damage);
+                float applyDamage = shotArrowDefinition.Damage * (chargeFeatureState.CurrentCharge + 1f);
+                hp.TakeDamage(applyDamage);
             }
         }
 
+        chargeFeatureState.StopCharge();
+
         DrawLine.DrawBoxCast2D(skillOwnerPosition, shotArrowDefinition.CastSize, angle, direction, shotArrowDefinition.CastDistance, Color.red, 1f);
 
+        CommitCooldown(definition, state);
         // to do: 발사 후 애니메이션 재생 후 완료 시 EndSkill 호출
         EndSkill(definition, state, context);
     }

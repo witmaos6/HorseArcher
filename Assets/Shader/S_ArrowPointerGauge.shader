@@ -4,6 +4,7 @@ Shader "Custom/ArrowPointerGauge"
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
+        _Direction ("Fill Direction (0: Bottom to Top, 1: Top to Bottom)", Float) = 0
         _Fill ("Fill", Range(0,1)) = 0
     }
 
@@ -47,6 +48,7 @@ Shader "Custom/ArrowPointerGauge"
             sampler2D _MainTex;
             fixed4 _Color;
             float _Fill;
+            float _Direction;
 
             v2f vert(appdata v)
             {
@@ -59,8 +61,9 @@ Shader "Custom/ArrowPointerGauge"
 
             fixed4 frag(v2f i) : SV_Target
             {
-                // 아래에서 위로 _Fill 비율만 표시
-                clip(_Fill - (1.0 - i.uv.y));
+                float progress = (_Direction < 0.5) ? i.uv.y : (1.0 - i.uv.y);
+
+                clip(_Fill - progress);
 
                 fixed4 color = tex2D(_MainTex, i.uv) * i.color;
                 return color;

@@ -7,17 +7,27 @@ public sealed class SkillInstance
     public SkillExecutor Executor { get; }
     public SkillState State { get; }
 
-    public SkillInstance(
-        SkillDefinition definition,
-        SkillExecutor executor)
+    public SkillInstance(SkillDefinition definition, SkillExecutor executor)
     {
-        Definition = definition
-            ?? throw new ArgumentNullException(nameof(definition));
+        Definition = definition ?? throw new ArgumentNullException(nameof(definition));
 
-        Executor = executor
-            ?? throw new ArgumentNullException(nameof(executor));
+        Executor = executor ?? throw new ArgumentNullException(nameof(executor));
 
         State = new SkillState();
+
+        foreach(SkillFeatureDefinition feature in Definition.GetFeatures())
+        {
+            if(feature == null)
+                continue;
+
+            SkillFeatureState featureState = feature.CreateState();
+
+            if(featureState == null)
+            {
+                throw new InvalidOperationException($"{feature.GetType().Name} failed to create its state.");
+            }
+            State.AddFeature(featureState);
+        }
     }
 
     public static SkillInstance Create(SkillEntry entry)

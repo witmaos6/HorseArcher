@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -100,20 +101,21 @@ public sealed class CharacterSkillManager : MonoBehaviour
 
         foreach (SkillInstance skill in skills.Values)
         {
-            if (skill.State.IsOnCooldown)
-                skill.State.Tick(deltaTime);
+            skill.State.Tick(deltaTime);
         }
     }
 
-    public bool TryGetCooldown(SkillID id, out float currentCooldown, out float totalCooldown)
+    public bool TryGetFeatureState<T>(SkillID skillID, out T feature) where T : SkillFeatureState
     {
-        currentCooldown = 0f;
-        totalCooldown = 0f;
-        if(!TryGetSkill(id, out SkillInstance skill))
+        feature = null;
+        if (!TryGetSkill(skillID, out SkillInstance skill))
             return false;
 
-        currentCooldown = skill.State.CurrentCooldown;
-        totalCooldown = skill.Definition.Cooldown;
-        return true;
+        return skill.State.TryGetFeature(out feature);
+    }
+
+    internal bool TryGetFeatureState<T>(object skillID, out SkillFeatureState cooldownFeatureState)
+    {
+        throw new NotImplementedException();
     }
 }

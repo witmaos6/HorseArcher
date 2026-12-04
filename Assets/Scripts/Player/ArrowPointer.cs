@@ -10,14 +10,18 @@ public class ArrowPointer : MonoBehaviour
 
     [Header("ArrowLogic")]
     [SerializeField] SpriteRenderer fillRenderer;
-    [SerializeField] SkillID cooldownSkillID;
+    [SerializeField] SkillID skillId;
 
     private Material fillMaterial;
     private static readonly int FillId = Shader.PropertyToID("_Fill");
     private static readonly int ColorId = Shader.PropertyToID("_Color");
+    private static readonly int DirectionId = Shader.PropertyToID("_Direction");
 
     CharacterSkillManager skillManager;
     float currentCooldownPercent = 0f;
+    float chargeRatio = 0f;
+    bool isOnCooldown = false;
+    bool isOnCharge = false;
 
     private void Awake()
     {
@@ -37,6 +41,7 @@ public class ArrowPointer : MonoBehaviour
 
         SetCooldownPercent();
         SetChargePercent();
+        SetPointer();
     }
 
     void Move()
@@ -70,36 +75,59 @@ public class ArrowPointer : MonoBehaviour
         if (skillManager == null)
             return;
 
-        if (!skillManager.TryGetCooldown(cooldownSkillID, out float currentCooldown, out float totalCooldown))
+        if (!skillManager.TryGetFeatureState(skillId, out CooldownFeatureState cooldownFeatureState))
             return;
 
-        currentCooldownPercent = Mathf.Max(0f, currentCooldown / totalCooldown);
-
-        if(currentCooldownPercent <= 0f)
-        {
-            SetPointer(1f, Color.white);
-        }
-        else
-        {
-            SetPointer(1f, Color.black);
-        }
+        currentCooldownPercent = Mathf.Clamp(cooldownFeatureState.CurrentCooldown / cooldownFeatureState.Duration, 0f, 1f);
+        isOnCooldown = cooldownFeatureState.IsOnCooldown;
     }
 
     void SetChargePercent()
     {
-        //if(chargeRatio < 1f)
-        //{
-        //    SetPointer(chargeRatio, Color.yellow);
-        //}
-        //else
-        //{
-        //    SetPointer(chargeRatio, Color.red);
-        //}
+        if (skillManager == null)
+            return;
+
+        if (!skillManager.TryGetFeatureState(skillId, out ChargeFeatureState chargeFeatureState))
+            return;
+
+        chargeRatio = Mathf.Clamp(chargeFeatureState.CurrentCharge / chargeFeatureState.MaxCharge, 0f, 1f);
+        isOnCharge = chargeFeatureState.IsCharging;
     }
 
-    void SetPointer(float fill, Color color)
+    void SetPointer()
     {
+        Color color = Color.white;
+        float fill = 1f;
+        bool bottomToTop = true;
+
+        if(isOnCharge)
+        {
+            if (chargeRatio < 1f)
+            {
+                fill = chargeRatio;
+                color = Color.yellow;
+            }
+            else
+            {
+                color = Color.red;
+            }
+        }
+        else if(isOnCooldown)
+        {
+            if (currentCooldownPercent > 0f)
+            {
+                fill = 1f - currentCooldownPercent;
+                color = Color.black;
+                bottomToTop = false;
+            }
+            else
+            {
+                color = Color.white;
+            }
+        }
+
         fillMaterial.SetFloat(FillId, fill);
+        fillMaterial.SetFloat(DirectionId, bottomToTop ? 0f : 1f);
         fillMaterial.SetColor(ColorId, color);
     }
 
