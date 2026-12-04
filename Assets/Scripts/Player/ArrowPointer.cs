@@ -8,9 +8,26 @@ public class ArrowPointer : MonoBehaviour
     [SerializeField] Transform parent;
     [SerializeField] float angleOffset = 0f;
 
+    [Header("ArrowLogic")]
+    [SerializeField] SpriteRenderer fillRenderer;
+    [SerializeField] SkillID cooldownSkillID;
+
+    private Material fillMaterial;
+    private static readonly int FillId = Shader.PropertyToID("_Fill");
+    private static readonly int ColorId = Shader.PropertyToID("_Color");
+
+    CharacterSkillManager skillManager;
+    float currentCooldownPercent = 0f;
+
+    private void Awake()
+    {
+        fillMaterial = fillRenderer.material;
+    }
     private void Start()
     {
         cam = Camera.main;
+
+        skillManager = GetComponentInParent<CharacterSkillManager>();
         
     }
 
@@ -18,7 +35,8 @@ public class ArrowPointer : MonoBehaviour
     {
         Move();
 
-        // To do: 게이지 기능 구현
+        SetCooldownPercent();
+        SetChargePercent();
     }
 
     void Move()
@@ -45,5 +63,49 @@ public class ArrowPointer : MonoBehaviour
         {
             cam = Camera.main;
         }
+    }
+
+    void SetCooldownPercent()
+    {
+        if (skillManager == null)
+            return;
+
+        if (!skillManager.TryGetCooldown(cooldownSkillID, out float currentCooldown, out float totalCooldown))
+            return;
+
+        currentCooldownPercent = Mathf.Max(0f, currentCooldown / totalCooldown);
+
+        if(currentCooldownPercent <= 0f)
+        {
+            SetPointer(1f, Color.white);
+        }
+        else
+        {
+            SetPointer(1f, Color.black);
+        }
+    }
+
+    void SetChargePercent()
+    {
+        //if(chargeRatio < 1f)
+        //{
+        //    SetPointer(chargeRatio, Color.yellow);
+        //}
+        //else
+        //{
+        //    SetPointer(chargeRatio, Color.red);
+        //}
+    }
+
+    void SetPointer(float fill, Color color)
+    {
+        fillMaterial.SetFloat(FillId, fill);
+        fillMaterial.SetColor(ColorId, color);
+    }
+
+    private void OnDestroy()
+    {
+        if(fillMaterial != null)
+            Destroy(fillMaterial);
     }
 }

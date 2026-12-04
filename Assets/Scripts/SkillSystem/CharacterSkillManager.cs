@@ -104,4 +104,16 @@ public sealed class CharacterSkillManager : MonoBehaviour
                 skill.State.Tick(deltaTime);
         }
     }
+
+    public bool TryGetCooldown(SkillID id, out float currentCooldown, out float totalCooldown)
+    {
+        currentCooldown = 0f;
+        totalCooldown = 0f;
+        if(!TryGetSkill(id, out SkillInstance skill))
+            return false;
+
+        currentCooldown = skill.State.CurrentCooldown;
+        totalCooldown = skill.Definition.Cooldown;
+        return true;
+    }
 }
