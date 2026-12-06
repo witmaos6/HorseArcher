@@ -29,4 +29,21 @@ public static class DrawLine
             Debug.DrawLine(startCorners[i], endCorners[i], color, duration);
         }
     }
+
+    public static void DrawBox2D(Vector2 center, Vector2 size, float angle, Color color, float duration = 0f)
+    {
+        Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
+        Vector2 halfSize = size * 0.5f;
+
+        Vector2[] corners =
+        {
+        center + (Vector2)(rotation * new Vector2(-halfSize.x,  halfSize.y)),
+        center + (Vector2)(rotation * new Vector2( halfSize.x,  halfSize.y)),
+        center + (Vector2)(rotation * new Vector2( halfSize.x, -halfSize.y)),
+        center + (Vector2)(rotation * new Vector2(-halfSize.x, -halfSize.y))
+    };
+
+        for (int i = 0; i < corners.Length; i++)
+            Debug.DrawLine(corners[i], corners[(i + 1) % corners.Length], color, duration);
+    }
 }

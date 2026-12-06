@@ -650,6 +650,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainCameraController
   target: {fileID: 831961320}
+  minBounds: {x: 18, y: 18}
+  maxBounds: {x: 82, y: 82}
 --- !u!1 &613744676
 GameObject:
   m_ObjectHideFlags: 0

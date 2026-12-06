@@ -75,27 +75,51 @@ public class ShotArrow : SkillExecutor
         if (chargeFeatureDefinition == null || chargeFeatureState == null)
             return;
 
+        bool isFullCharge = chargeFeatureState.IsFullCharge;
+
         Vector2 skillOwnerPosition = context.Transform.position;
         Vector2 direction = ((Vector2)arrowPointerTransform.position - skillOwnerPosition).normalized;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-        // To do: 풀 차징 시 오버랩 히트박스가 되도록 변경
-        RaycastHit2D hit = Physics2D.BoxCast(skillOwnerPosition, shotArrowDefinition.CastSize, angle, direction, shotArrowDefinition.CastDistance, shotArrowDefinition.TargetLayers);
-        if(hit.collider != null)
+        float castDistance = shotArrowDefinition.CastDistance;
+        Vector2 castSize = shotArrowDefinition.CastSize;
+
+        if (isFullCharge)
         {
-            HealthPoint hp = hit.collider.GetComponent<HealthPoint>();
-            if (hp != null)
+            float fullLength = (castSize.x + castDistance) * 2f;
+            Vector2 fullCastSize = new Vector2(fullLength, castSize.y);
+            Vector2 boxCenter = skillOwnerPosition + direction * (fullLength * 0.5f);
+            Collider2D[] hitColliders = Physics2D.OverlapBoxAll(boxCenter, fullCastSize, angle, shotArrowDefinition.TargetLayers);
+
+            foreach(Collider2D hitCollider in hitColliders)
             {
-                float applyDamage = shotArrowDefinition.Damage * (chargeFeatureState.CurrentCharge + 1f);
-                hp.TakeDamage(applyDamage);
+                HealthPoint hp = hitCollider.GetComponent<HealthPoint>();
+                if(hp != null)
+                {
+                    hp.TakeDamage(shotArrowDefinition.Damage * 2f);
+                }
             }
+
+            DrawLine.DrawBox2D(boxCenter, fullCastSize, angle, Color.red, 1f);
+        }
+        else
+        {
+            RaycastHit2D hit = Physics2D.BoxCast(skillOwnerPosition, castSize, angle, direction, castDistance, shotArrowDefinition.TargetLayers);
+            if(hit.collider != null)
+            {
+                HealthPoint hp = hit.collider.GetComponent<HealthPoint>();
+                if (hp != null)
+                {
+                    hp.TakeDamage(shotArrowDefinition.Damage);
+                }
+            }
+            DrawLine.DrawBoxCast2D(skillOwnerPosition, shotArrowDefinition.CastSize, angle, direction, shotArrowDefinition.CastDistance, Color.red, 1f);
         }
 
         chargeFeatureState.StopCharge();
 
-        DrawLine.DrawBoxCast2D(skillOwnerPosition, shotArrowDefinition.CastSize, angle, direction, shotArrowDefinition.CastDistance, Color.red, 1f);
-
         CommitCooldown(definition, state);
+
         // to do: 발사 후 애니메이션 재생 후 완료 시 EndSkill 호출
         EndSkill(definition, state, context);
     }

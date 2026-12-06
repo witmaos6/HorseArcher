@@ -6,7 +6,20 @@ public class MainCameraController : MonoBehaviour
     [Header("Target")]
     [SerializeField] private Transform target;
 
+    [Header("Map Bounds")]
+    [SerializeField] Vector2 minBounds;
+    [SerializeField] Vector2 maxBounds;
+
+    private Camera cam;
+    private float camZ = 0f;
+
     bool existRB = true;
+
+    private void Awake()
+    {
+        cam = GetComponent<Camera>();
+        camZ = transform.position.z;
+    }
 
     private void Start()
     {
@@ -38,9 +51,28 @@ public class MainCameraController : MonoBehaviour
 
     void Move()
     {
-        // To do: 이동 제한 추가 필요
-        Vector3 targetPosition = target.position;
-        targetPosition.z = transform.position.z;
-        transform.position = targetPosition;
+        if (target == null)
+        {
+            Debug.LogWarning("target is null");
+            return;
+        }
+
+        float halfHeight = cam.orthographicSize;
+        float halfWidth = halfHeight * cam.aspect;
+
+        float clampedX = Mathf.Clamp(target.position.x, minBounds.x + halfWidth, maxBounds.x - halfWidth);
+        float clampedY = Mathf.Clamp(target.position.y, minBounds.y + halfHeight, maxBounds.y - halfHeight);
+
+        transform.position = new Vector3(clampedX, clampedY, transform.position.z);
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+
+        Vector3 center = new Vector3((minBounds.x + maxBounds.x) * 0.5f, (minBounds.y + maxBounds.y) * 0.5f, 0f);
+        Vector3 size = new Vector3(maxBounds.x - minBounds.x, maxBounds.y - minBounds.y, 0f);
+
+        Gizmos.DrawWireCube(center, size);
     }
 }

@@ -41,6 +41,8 @@ public sealed class ChargeFeatureState : SkillFeatureState
     public float CurrentCharge { get; private set; }
     public float MaxCharge { get; private set; }
 
+    public bool IsFullCharge => CurrentCharge >= MaxCharge;
+
     public void StartCharge(float maxCharge)
     {
         MaxCharge = maxCharge;
