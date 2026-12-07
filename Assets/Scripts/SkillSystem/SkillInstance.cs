@@ -15,12 +15,12 @@ public sealed class SkillInstance
 
         State = new SkillState();
 
-        foreach(SkillFeatureDefinition feature in Definition.GetFeatures())
+        foreach(SkillDefinitionFeature feature in Definition.GetFeatures())
         {
             if(feature == null)
                 continue;
 
-            SkillFeatureState featureState = feature.CreateState();
+            SkillStateFeature featureState = feature.CreateState();
 
             if(featureState == null)
             {

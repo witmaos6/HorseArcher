@@ -12,12 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d4c75ef19c7c974dbdbd0a91798dca7, type: 3}
   m_Name: ShotArrowDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ShotArrowDefinition
-  clip: {fileID: 7400000, guid: 0d761e199fda6624696af5780e72e3d5, type: 2}
+  clips:
+  - {fileID: 7400000, guid: 0d761e199fda6624696af5780e72e3d5, type: 2}
+  - {fileID: 7400000, guid: de07528fc9cf2e84b93e2ebf7df37fbb, type: 2}
   cooldownFeatureDefinition:
     cooldown: 1
   arrowPointerRequestEvent: {fileID: 11400000, guid: b4beda4cdf513754cb3a2edfda48fb6e, type: 2}
   chargeFeatureDefinition:
     maxChargeTime: 1
+  arrow: {fileID: 2179388248560363546, guid: 4428a82e876800548b4768416691a11b, type: 3}
   damage: 10
   castSize: {x: 1.2, y: 0.2}
   castDistance: 10

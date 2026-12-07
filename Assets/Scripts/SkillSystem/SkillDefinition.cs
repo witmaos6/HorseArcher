@@ -5,7 +5,7 @@ using UnityEngine;
 
 public abstract class SkillDefinition : ScriptableObject
 {
-    public IEnumerable<SkillFeatureDefinition> GetFeatures()
+    public IEnumerable<SkillDefinitionFeature> GetFeatures()
     {
         Type currentType = GetType();
 
@@ -20,12 +20,12 @@ public abstract class SkillDefinition : ScriptableObject
 
             foreach (FieldInfo field in fields)
             {
-                if (!typeof(SkillFeatureDefinition).IsAssignableFrom(field.FieldType))
+                if (!typeof(SkillDefinitionFeature).IsAssignableFrom(field.FieldType))
                 {
                     continue;
                 }
 
-                if (field.GetValue(this) is SkillFeatureDefinition feature)
+                if (field.GetValue(this) is SkillDefinitionFeature feature)
                 {
                     yield return feature;
                 }
@@ -36,7 +36,7 @@ public abstract class SkillDefinition : ScriptableObject
     }
 
     public bool TryGetFeature<T>(out T feature)
-    where T : SkillFeatureDefinition
+    where T : SkillDefinitionFeature
     {
         Type currentType = GetType();
 

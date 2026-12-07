@@ -4,16 +4,16 @@ using System.Collections.Generic;
 [Serializable]
 public class SkillState
 {
-    private readonly Dictionary<Type, SkillFeatureState> features = new();
+    private readonly Dictionary<Type, SkillStateFeature> features = new();
 
-    public void AddFeature(SkillFeatureState feature)
+    public void AddFeature(SkillStateFeature feature)
     {
         features.Add(feature.GetType(), feature);
     }
 
-    public bool TryGetFeature<T>(out T feature) where T : SkillFeatureState
+    public bool TryGetFeature<T>(out T feature) where T : SkillStateFeature
     {
-        if (features.TryGetValue(typeof(T), out SkillFeatureState value))
+        if (features.TryGetValue(typeof(T), out SkillStateFeature value))
         {
             feature = value as T;
             return feature != null;
@@ -36,7 +36,7 @@ public class SkillState
 
     public void Tick(float deltaTime)
     {
-        foreach (SkillFeatureState feature in features.Values)
+        foreach (SkillStateFeature feature in features.Values)
         {
             feature.Tick(deltaTime);
         }

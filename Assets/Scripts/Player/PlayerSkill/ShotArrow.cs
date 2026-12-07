@@ -7,8 +7,22 @@ public class ShotArrow : SkillExecutor
     private int previousStateHash;
     private float previousNormalizedTime;
 
-    ChargeFeatureDefinition chargeFeatureDefinition;
-    ChargeFeatureState chargeFeatureState;
+    ShotArrowDefinition shotArrowDefinition;
+    ChargeDefinitionFeature chargeFeatureDefinition;
+    ChargeStateFeature chargeFeatureState;
+    AnimationEventReceiver animationEventReceiver;
+
+    // Pending은 편의성을 위해 Instance에 추가할 수 있음 
+    SkillDefinition pendingDefinition;
+    SkillState pendingState;
+    SkillContext pendingContext;
+
+    bool waitingForAnimationEnd = true;
+    bool releasedActive = false;
+
+    GameObject arrowInstance;
+
+    // To do: GiveSkill함수를 추가하여 Skill에 필요한 정보를 미리 설정하도록 수정 할 수 있음
 
     public override void ActivateSkill(SkillDefinition definition, SkillState state, SkillContext context)
     {
@@ -18,16 +32,16 @@ public class ShotArrow : SkillExecutor
             return;
         }
 
-        if (definition is not ShotArrowDefinition shotArrowDefinition)
+        if (definition is not ShotArrowDefinition castedDefinition)
         {
             Debug.LogError($"Expected ShotArrowDefinition, got {definition?.GetType().Name}");
             EndSkill(definition, state, context);
             return;
         }
+        shotArrowDefinition = castedDefinition;
 
         Transform skillOwner = context.Transform;
-        AnimationClip clip = shotArrowDefinition.Clip;
-
+        AnimationClip clip = shotArrowDefinition.Clips[0];
         if (!SkillUtility.TryGetAnimator(skillOwner, clip, out playingAnimator))
         {
             Debug.LogWarning($"'{clip.name}'을 재생할 Animator를 찾지 못했습니다.", skillOwner);
@@ -58,9 +72,11 @@ public class ShotArrow : SkillExecutor
 
     public override void InputReleased(SkillDefinition definition, SkillState state, SkillContext context)
     {
-        if (definition is not ShotArrowDefinition shotArrowDefinition)
+        if (releasedActive == true)
+            return;
+
+        if (shotArrowDefinition == null)
         {
-            Debug.LogError($"Expected ShotArrowDefinition, got {definition?.GetType().Name}");
             EndSkill(definition, state, context);
             return;
         }
@@ -71,9 +87,6 @@ public class ShotArrow : SkillExecutor
             EndSkill(definition, state, context);
             return;
         }
-
-        if (chargeFeatureDefinition == null || chargeFeatureState == null)
-            return;
 
         bool isFullCharge = chargeFeatureState.IsFullCharge;
 
@@ -120,16 +133,77 @@ public class ShotArrow : SkillExecutor
 
         CommitCooldown(definition, state);
 
-        // to do: 발사 후 애니메이션 재생 후 완료 시 EndSkill 호출
-        EndSkill(definition, state, context);
+        Transform skillOwner = context.Transform;
+        AnimationClip clip = shotArrowDefinition.Clips[1];
+        if (!SkillUtility.TryGetAnimator(skillOwner, clip, out playingAnimator))
+        {
+            Debug.LogWarning($"'{clip.name}'을 재생할 Animator를 찾지 못했습니다.", skillOwner);
+            EndSkill(definition, state, context);
+            return;
+        }
+        animationEventReceiver = playingAnimator.GetComponent<AnimationEventReceiver>();
+        if (animationEventReceiver == null)
+        {
+            EndSkill(definition, state, context);
+            return;
+        }
+
+        pendingDefinition = definition;
+        pendingState = state;
+        pendingContext = context;
+        waitingForAnimationEnd = true;
+
+        animationEventReceiver.Subscribe("Finished", OnReleaseAnimationFinished);
+
+        arrowInstance = Instantiate(shotArrowDefinition.Arrow, skillOwnerPosition, Quaternion.Euler(0f, 0f, angle - 90f));
+        SetArrow();
+
+        SkillUtility.PlayAnimation(skillOwner, clip);
+        releasedActive = true;
+    }
+
+    void SetArrow()
+    {
+        if(arrowInstance)
+        {
+            LifetimeComponent lifetime = arrowInstance.GetComponent<LifetimeComponent>();
+            if (lifetime != null)
+            {
+                float destroyDistance = shotArrowDefinition.CastDistance;
+                if (chargeFeatureState.IsFullCharge)
+                {
+                    destroyDistance *= 2f;
+                }
+                lifetime.SetDestroyDistance(destroyDistance);
+            }
+        }
+    }
+
+    private void OnReleaseAnimationFinished()
+    {
+        if (!waitingForAnimationEnd)
+            return;
+
+        waitingForAnimationEnd = false;
+
+        animationEventReceiver.Unsubscribe("Finished", OnReleaseAnimationFinished);
+        animationEventReceiver = null;
+
+        EndSkill(pendingDefinition, pendingState, pendingContext);
+
+        pendingDefinition = null;
+        pendingState = null;
+        pendingContext = null;
     }
 
     protected override void OnEndSkill(SkillDefinition definition, SkillState state, SkillContext context)
     {
-        if(playingAnimator != null)
+        if (playingAnimator != null)
         {
             playingAnimator.Play(previousStateHash, 0, previousNormalizedTime);
             playingAnimator = null;
+
+            releasedActive = false;
         }
     }
 }

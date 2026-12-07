@@ -292,6 +292,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3192066815042728442}
     m_Modifications:
+    - target: {fileID: -5174022243267033172, guid: 63f53ca87ea36334a93d933fef65af37, type: 3}
+      propertyPath: parent
+      value: 
+      objectReference: {fileID: 3192066815042728442}
+    - target: {fileID: -5174022243267033172, guid: 63f53ca87ea36334a93d933fef65af37, type: 3}
+      propertyPath: zAngle
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5494360557183351171, guid: 63f53ca87ea36334a93d933fef65af37, type: 3}
       propertyPath: m_Name
       value: General

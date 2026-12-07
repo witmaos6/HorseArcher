@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 7711158875864051925}
   - component: {fileID: 5902106028554313014}
   - component: {fileID: 9047226895267090193}
+  - component: {fileID: 4221843068269004020}
+  - component: {fileID: -5174022243267033172}
   m_Layer: 7
   m_Name: General
   m_TagString: Untagged
@@ -114,3 +116,30 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4221843068269004020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5494360557183351171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13083770717071d45b8b4452e2e00f37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationEventReceiver
+--- !u!114 &-5174022243267033172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5494360557183351171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16739661f9e08c341bfbd42794ccbb5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GeneralMove
+  parent: {fileID: 0}
+  offSet: {x: 0, y: 0, z: 0}
+  zAngle: 90

@@ -2,12 +2,12 @@
 
 using UnityEngine;
 
-public abstract class SkillFeatureState
+public abstract class SkillStateFeature
 {
     public virtual void Tick(float deltaTime) { }
 }
 
-public sealed class CooldownFeatureState : SkillFeatureState
+public sealed class CooldownStateFeature : SkillStateFeature
 {
     public float CurrentCooldown { get; private set; }
 
@@ -30,12 +30,7 @@ public sealed class CooldownFeatureState : SkillFeatureState
     }
 }
 
-public sealed class AnimationFeatureState : SkillFeatureState
-{
-    // 추후에 필요한 데이터 추가
-}
-
-public sealed class ChargeFeatureState : SkillFeatureState
+public sealed class ChargeStateFeature : SkillStateFeature
 {
     public bool IsCharging { get; private set; }
     public float CurrentCharge { get; private set; }

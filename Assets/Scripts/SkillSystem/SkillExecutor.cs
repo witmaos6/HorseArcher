@@ -25,13 +25,13 @@ public abstract class SkillExecutor : ScriptableObject
         if (definition == null || state == null)
             return false;
 
-        if(!definition.TryGetFeature(out CooldownFeatureDefinition cooldownFeatureDefinition))
+        if(!definition.TryGetFeature(out CooldownDefinitionFeature cooldownFeatureDefinition))
         {
             Debug.Log("Definition null");
             return false;
         }
 
-        if (!state.TryGetFeature(out CooldownFeatureState cooldownFeatureState))
+        if (!state.TryGetFeature(out CooldownStateFeature cooldownFeatureState))
         {
             Debug.Log("state null");
             return false;
@@ -51,13 +51,13 @@ public abstract class SkillExecutor : ScriptableObject
         if (definition == null || state == null)
             return false;
 
-        if (!definition.TryGetFeature(out CooldownFeatureDefinition cooldownFeatureDefinition))
+        if (!definition.TryGetFeature(out CooldownDefinitionFeature cooldownFeatureDefinition))
         {
             Debug.Log("Definition null");
             return false;
         }
 
-        if (!state.TryGetFeature(out CooldownFeatureState cooldownFeatureState))
+        if (!state.TryGetFeature(out CooldownStateFeature cooldownFeatureState))
         {
             Debug.Log("state null");
             return false;

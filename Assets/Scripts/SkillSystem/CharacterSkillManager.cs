@@ -105,7 +105,7 @@ public sealed class CharacterSkillManager : MonoBehaviour
         }
     }
 
-    public bool TryGetFeatureState<T>(SkillID skillID, out T feature) where T : SkillFeatureState
+    public bool TryGetFeatureState<T>(SkillID skillID, out T feature) where T : SkillStateFeature
     {
         feature = null;
         if (!TryGetSkill(skillID, out SkillInstance skill))
@@ -114,7 +114,7 @@ public sealed class CharacterSkillManager : MonoBehaviour
         return skill.State.TryGetFeature(out feature);
     }
 
-    internal bool TryGetFeatureState<T>(object skillID, out SkillFeatureState cooldownFeatureState)
+    internal bool TryGetFeatureState<T>(object skillID, out SkillStateFeature cooldownFeatureState)
     {
         throw new NotImplementedException();
     }

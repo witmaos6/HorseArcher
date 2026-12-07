@@ -23,6 +23,9 @@ public class ArrowPointer : MonoBehaviour
     bool isOnCooldown = false;
     bool isOnCharge = false;
 
+    CooldownStateFeature cooldownFeatureState;
+    ChargeStateFeature chargeFeatureState;
+
     private void Awake()
     {
         fillMaterial = fillRenderer.material;
@@ -75,8 +78,11 @@ public class ArrowPointer : MonoBehaviour
         if (skillManager == null)
             return;
 
-        if (!skillManager.TryGetFeatureState(skillId, out CooldownFeatureState cooldownFeatureState))
-            return;
+        if(cooldownFeatureState == null)
+        {
+            if (!skillManager.TryGetFeatureState(skillId, out cooldownFeatureState))
+                return;
+        }
 
         currentCooldownPercent = Mathf.Clamp(cooldownFeatureState.CurrentCooldown / cooldownFeatureState.Duration, 0f, 1f);
         isOnCooldown = cooldownFeatureState.IsOnCooldown;
@@ -87,8 +93,11 @@ public class ArrowPointer : MonoBehaviour
         if (skillManager == null)
             return;
 
-        if (!skillManager.TryGetFeatureState(skillId, out ChargeFeatureState chargeFeatureState))
-            return;
+        if(chargeFeatureState == null)
+        {
+            if (!skillManager.TryGetFeatureState(skillId, out chargeFeatureState))
+                return;
+        }
 
         chargeRatio = Mathf.Clamp(chargeFeatureState.CurrentCharge / chargeFeatureState.MaxCharge, 0f, 1f);
         isOnCharge = chargeFeatureState.IsCharging;

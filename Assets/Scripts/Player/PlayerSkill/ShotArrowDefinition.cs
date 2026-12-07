@@ -1,19 +1,24 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ShotArrowDefinition", menuName = "Skills/Skill Definition/ShotArrowDefinition")]
 public class ShotArrowDefinition : SkillDefinition
 {
-    [SerializeField] AnimationClip clip;
-    public AnimationClip Clip => clip;
+    [SerializeField] List<AnimationClip> clips;
+    public List<AnimationClip> Clips => clips;
 
-    [SerializeField] CooldownFeatureDefinition cooldownFeatureDefinition;
-    public CooldownFeatureDefinition CooldownFeatureDefinition => cooldownFeatureDefinition;
+    [SerializeField] CooldownDefinitionFeature cooldownFeatureDefinition;
+    public CooldownDefinitionFeature CooldownFeatureDefinition => cooldownFeatureDefinition;
 
     [SerializeField] TransformRequestEvent arrowPointerRequestEvent;
     public TransformRequestEvent ArrowPointerRequestEvent => arrowPointerRequestEvent;
 
-    [SerializeField] ChargeFeatureDefinition chargeFeatureDefinition;
-    public ChargeFeatureDefinition ChargeFeatureDefinition => chargeFeatureDefinition;
+    [SerializeField] ChargeDefinitionFeature chargeFeatureDefinition;
+    public ChargeDefinitionFeature ChargeFeatureDefinition => chargeFeatureDefinition;
+
+    [SerializeField] GameObject arrow;
+    public GameObject Arrow => arrow;
 
     [Header("Hit")]
     [SerializeField] float damage = 10f;

@@ -3,11 +3,22 @@ using UnityEngine;
 public class HealthPoint : MonoBehaviour
 {
     [SerializeField] float maxHealth = 10f;
+    [SerializeField] GameObject hitParticle;
+
     private float health;
 
     public void TakeDamage(float damage)
     {
         health = Mathf.Clamp(health - damage, 0f, maxHealth);
+
+        if(hitParticle)
+        {
+            GameObject hitParticleInstance = Instantiate(hitParticle, transform.position, transform.rotation);
+            if(hitParticleInstance)
+            {
+                Destroy(hitParticleInstance, 0.5f);
+            }
+        }
 
         if (health <= 0f)
             Dead();
