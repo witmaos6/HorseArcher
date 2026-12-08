@@ -113,9 +113,4 @@ public sealed class CharacterSkillManager : MonoBehaviour
 
         return skill.State.TryGetFeature(out feature);
     }
-
-    internal bool TryGetFeatureState<T>(object skillID, out SkillStateFeature cooldownFeatureState)
-    {
-        throw new NotImplementedException();
-    }
 }

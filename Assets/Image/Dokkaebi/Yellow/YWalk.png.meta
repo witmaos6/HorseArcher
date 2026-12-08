@@ -1,0 +1,305 @@
+fileFormatVersion: 2
+guid: d2e87fac5855d8d49bf5aea2018e4c9b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7769718736444284904
+    second: YWalk_0
+  - first:
+      213: -6699137994185228231
+    second: YWalk_1
+  - first:
+      213: -885055320437253732
+    second: YWalk_2
+  - first:
+      213: 8105470046587846390
+    second: YWalk_3
+  - first:
+      213: -1633012163828484957
+    second: YWalk_4
+  - first:
+      213: -2371638239839588793
+    second: YWalk_5
+  - first:
+      213: -6517276873691435799
+    second: YWalk_6
+  - first:
+      213: -5442371891794042232
+    second: YWalk_7
+  - first:
+      213: 2808428905646600349
+    second: YWalk_8
+  - first:
+      213: 3795583318671567855
+    second: YWalk_9
+  - first:
+      213: -7197563291438554071
+    second: YWalk_10
+  - first:
+      213: 1250804890877369634
+    second: YWalk_11
+  - first:
+      213: 6866470108536174346
+    second: YWalk_12
+  - first:
+      213: 8586682543846179811
+    second: YWalk_13
+  - first:
+      213: -8670900308836173278
+    second: YWalk_14
+  - first:
+      213: -7807312387753208879
+    second: YWalk_15
+  - first:
+      213: 6457937231520375543
+    second: YWalk_16
+  - first:
+      213: -5090285734669781885
+    second: YWalk_17
+  - first:
+      213: -9140350311832780949
+    second: YWalk_18
+  - first:
+      213: -8547496979395572707
+    second: YWalk_19
+  - first:
+      213: 4167995232384077915
+    second: YWalk_20
+  - first:
+      213: -4347806192455386128
+    second: YWalk_21
+  - first:
+      213: 587371059376060998
+    second: YWalk_22
+  - first:
+      213: -8103958338398899014
+    second: YWalk_23
+  - first:
+      213: 3481256105691120928
+    second: YWalk_24
+  - first:
+      213: -7140426025500301118
+    second: YWalk_25
+  - first:
+      213: 3769404026397981044
+    second: YWalk_26
+  - first:
+      213: -5180018566859659619
+    second: YWalk_27
+  - first:
+      213: 9111271360701760979
+    second: YWalk_28
+  - first:
+      213: -7998615434344025636
+    second: YWalk_29
+  - first:
+      213: -3264294086348373857
+    second: YWalk_30
+  - first:
+      213: 2710897194551814962
+    second: YWalk_31
+  - first:
+      213: -3817708579001345181
+    second: YWalk_32
+  - first:
+      213: -5445097958786823789
+    second: YWalk_33
+  - first:
+      213: -6569534037792428286
+    second: YWalk_34
+  - first:
+      213: 692049459252149002
+    second: YWalk_35
+  - first:
+      213: 4584035862524471282
+    second: YWalk_36
+  - first:
+      213: -6196358763724146633
+    second: YWalk_37
+  - first:
+      213: 5996487117470340855
+    second: YWalk_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: YWalk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef557a660693db60800000000000000
+      internalID: 7769718736444284904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YWalk_1
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9304443ec71e703a0800000000000000
+      internalID: -6699137994185228231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YWalk_2
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9994c210e6a7b3f0800000000000000
+      internalID: -885055320437253732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 56c3ea61a6daa984dba73ec9a684391b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":724.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      YWalk_0: 7769718736444284904
+      YWalk_1: -6699137994185228231
+      YWalk_2: -885055320437253732
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

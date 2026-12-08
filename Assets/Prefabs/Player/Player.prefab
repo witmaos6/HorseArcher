@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5624987826694224740}
   - component: {fileID: 4572056258150258493}
   - component: {fileID: 6401783081833044403}
+  - component: {fileID: 2418511787725967015}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -152,6 +153,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSkillInput
   skillList: {fileID: 11400000, guid: 6011a889f79650a489cc3f24b9e557aa, type: 2}
+--- !u!114 &2418511787725967015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7623956555993369598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7942e3feeda592d419c89e70a0234b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TransformProvider
+  requestEvent: {fileID: 11400000, guid: ce93ad91127d2fc449ba6dd69eb68b2c, type: 2}
 --- !u!1001 &2176245115804990645
 PrefabInstance:
   m_ObjectHideFlags: 0

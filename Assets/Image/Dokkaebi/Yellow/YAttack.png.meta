@@ -1,0 +1,311 @@
+fileFormatVersion: 2
+guid: 9b18e7eb664aa794face07f1f48b9e47
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6432752327382795877
+    second: YAttack_0
+  - first:
+      213: -1196258724591465181
+    second: YAttack_1
+  - first:
+      213: 3072700627600657391
+    second: YAttack_2
+  - first:
+      213: -5079398583094232390
+    second: YAttack_3
+  - first:
+      213: -4704004390649832418
+    second: YAttack_4
+  - first:
+      213: 5683732111542214796
+    second: YAttack_5
+  - first:
+      213: 7018309134897145032
+    second: YAttack_6
+  - first:
+      213: 3274089430921224639
+    second: YAttack_7
+  - first:
+      213: -6498264248214643823
+    second: YAttack_8
+  - first:
+      213: -5092275189785036539
+    second: YAttack_9
+  - first:
+      213: -8718259856459281349
+    second: YAttack_10
+  - first:
+      213: -2912673411513356659
+    second: YAttack_11
+  - first:
+      213: -3362414518809162270
+    second: YAttack_12
+  - first:
+      213: -4944909300636170621
+    second: YAttack_13
+  - first:
+      213: -5517320594914382860
+    second: YAttack_14
+  - first:
+      213: -3225446529027187693
+    second: YAttack_15
+  - first:
+      213: -5995288952794650113
+    second: YAttack_16
+  - first:
+      213: -3942105191942026542
+    second: YAttack_17
+  - first:
+      213: 5508576726259851292
+    second: YAttack_18
+  - first:
+      213: 5900890803434444260
+    second: YAttack_19
+  - first:
+      213: -6595167465218565243
+    second: YAttack_20
+  - first:
+      213: 1575160277735433013
+    second: YAttack_21
+  - first:
+      213: 5415959766349484153
+    second: YAttack_22
+  - first:
+      213: -3303929692530079371
+    second: YAttack_23
+  - first:
+      213: 8343105766318318813
+    second: YAttack_24
+  - first:
+      213: -6902864478677873134
+    second: YAttack_25
+  - first:
+      213: -4387541410903678156
+    second: YAttack_26
+  - first:
+      213: 2706618980814345731
+    second: YAttack_27
+  - first:
+      213: -5735269426446121891
+    second: YAttack_28
+  - first:
+      213: 9219382114779675896
+    second: YAttack_29
+  - first:
+      213: 4224378565112066385
+    second: YAttack_30
+  - first:
+      213: 7229208022913252309
+    second: YAttack_31
+  - first:
+      213: 8571258155282841418
+    second: YAttack_32
+  - first:
+      213: 3863482748639774063
+    second: YAttack_33
+  - first:
+      213: 9193686582544890819
+    second: YAttack_34
+  - first:
+      213: -6331995738199202334
+    second: YAttack_35
+  - first:
+      213: 8392522047725291311
+    second: YAttack_36
+  - first:
+      213: -7025341594854586817
+    second: YAttack_37
+  - first:
+      213: 696036687619440255
+    second: YAttack_38
+  - first:
+      213: 1862215996868495245
+    second: YAttack_39
+  - first:
+      213: 3590501173104622050
+    second: YAttack_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: YAttack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b99f74627d54ab6a0800000000000000
+      internalID: -6432752327382795877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YAttack_1
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d834d2709066fe0800000000000000
+      internalID: -1196258724591465181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: YAttack_2
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 0
+        width: 724
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: febc141e0fc64aa20800000000000000
+      internalID: 3072700627600657391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0dbf7011baff31b4eb5ebbad9dc3da8d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":724.0,"y":724.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      YAttack_0: -6432752327382795877
+      YAttack_1: -1196258724591465181
+      YAttack_2: 3072700627600657391
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
