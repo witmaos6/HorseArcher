@@ -22,11 +22,11 @@ public class ShotArrow : SkillExecutor
 
     GameObject arrowInstance;
 
-    // To do: GiveSkill함수를 추가하여 Skill에 필요한 정보를 미리 설정하도록 수정 할 수 있음
+    // To do: GiveSkill함수를 추가하여 Skill에 필요한 정보를 미리 설정하도록 수정 할 수 있다
 
     public override void ActivateSkill(SkillDefinition definition, SkillState state, SkillContext context)
     {
-        if (IsOnCooldown(definition, state))
+        if (!CanActivateSkill(state))
         {
             EndSkill(definition, state, context);
             return;

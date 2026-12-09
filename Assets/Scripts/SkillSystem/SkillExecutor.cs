@@ -2,10 +2,15 @@ using UnityEngine;
 
 public abstract class SkillExecutor : ScriptableObject
 {
-    public abstract void ActivateSkill(
-        SkillDefinition definition,
-        SkillState state,
-        SkillContext context);
+    public virtual bool CanActivateSkill(SkillState state)
+    {
+        return IsOnCooldown(state);
+    }
+    public virtual void ActivateSkill(SkillDefinition definition, SkillState state, SkillContext context)
+    {
+        if (!CanActivateSkill(state))
+            return;
+    }
 
     public virtual void InputPressed(
         SkillDefinition definition,
@@ -27,8 +32,7 @@ public abstract class SkillExecutor : ScriptableObject
 
         if(!definition.TryGetFeature(out CooldownDefinitionFeature cooldownFeatureDefinition))
         {
-            Debug.Log("Definition null");
-            return false;
+            return true; // 쿨다운이 없을 경우 사용 가능으로 간주
         }
 
         if (!state.TryGetFeature(out CooldownStateFeature cooldownFeatureState))
@@ -46,21 +50,18 @@ public abstract class SkillExecutor : ScriptableObject
         return true;
     }
 
-    protected bool IsOnCooldown(SkillDefinition definition, SkillState state)
+    protected bool IsOnCooldown(SkillState state)
     {
-        if (definition == null || state == null)
-            return false;
-
-        if (!definition.TryGetFeature(out CooldownDefinitionFeature cooldownFeatureDefinition))
+        if (state == null)
         {
-            Debug.Log("Definition null");
-            return false;
+            Debug.Log("state is null");
+            return true;
         }
 
         if (!state.TryGetFeature(out CooldownStateFeature cooldownFeatureState))
         {
-            Debug.Log("state null");
-            return false;
+            Debug.Log("cooldownFeature is null");
+            return true;
         }
 
         return cooldownFeatureState.IsOnCooldown;

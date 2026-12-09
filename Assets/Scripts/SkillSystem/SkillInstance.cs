@@ -43,6 +43,12 @@ public sealed class SkillInstance
 
         return new SkillInstance(entry.Definition, runtimeExecutor);
     }
+    public bool CanActivateSkill()
+    {
+        if(State == null) return false;
+
+        return Executor.CanActivateSkill(State);
+    }
 
     public bool IsActivate()
     {
