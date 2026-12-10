@@ -1,15 +1,14 @@
 using UnityEngine;
 
+// [CreateAssetMenu(fileName = "{ExecutorName}", menuName = "Skills/Skill Executor/{ExecutorName}")] CreateAssetMenu 이름 참조
 public abstract class SkillExecutor : ScriptableObject
 {
     public virtual bool CanActivateSkill(SkillState state)
     {
-        return IsOnCooldown(state);
+        return !IsOnCooldown(state);
     }
     public virtual void ActivateSkill(SkillDefinition definition, SkillState state, SkillContext context)
     {
-        if (!CanActivateSkill(state))
-            return;
     }
 
     public virtual void InputPressed(
@@ -54,14 +53,12 @@ public abstract class SkillExecutor : ScriptableObject
     {
         if (state == null)
         {
-            Debug.Log("state is null");
-            return true;
+            return false;
         }
 
         if (!state.TryGetFeature(out CooldownStateFeature cooldownFeatureState))
         {
-            Debug.Log("cooldownFeature is null");
-            return true;
+            return false;
         }
 
         return cooldownFeatureState.IsOnCooldown;
@@ -82,8 +79,5 @@ public abstract class SkillExecutor : ScriptableObject
         }
     }
 
-    protected abstract void OnEndSkill(
-        SkillDefinition definition,
-        SkillState state,
-        SkillContext context);
+    protected virtual void OnEndSkill(SkillDefinition definition, SkillState state, SkillContext context) { }
 }

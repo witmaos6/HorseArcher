@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b38d2517093dadb49a932637806a606b, type: 3}
+  m_Name: BrownDokkaebiSkillset
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySkillSet
+  attackSkills:
+  - skillEntry:
+      skillID:
+        value: 0
+      definition: {fileID: 11400000, guid: c8e84d9ebdc2ca344a7117dd0fd1cb05, type: 2}
+      executor: {fileID: 11400000, guid: e747a55e7ccf1cc49a032ba3bfb89206, type: 2}
+    weight: 1
+    condition: {fileID: 11400000, guid: 4737f9b46e702c84981974cf28d14f2a, type: 2}
+  sensorSkills: []
+  responseSkills: []

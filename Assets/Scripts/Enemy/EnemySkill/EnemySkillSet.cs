@@ -11,8 +11,17 @@ public class EnemySkillEntry
     public float weight = 1f; // EnemySkillType.Attack 에서만 사용
     [SerializeField] EnemySkillCondition condition;
 
-    public bool CanActivate(Transform owner) // 파라미터는 EnemyController(스킬 입력 담당 컴포넌트)로 바꿀 수 있음
-        => condition == null || condition.IsMet(owner);
+    public bool CanActivate(Transform owner, Transform target, out EnemySkillEntry canSkillEntry) // 파라미터는 EnemyController(스킬 입력 담당 컴포넌트)로 바꿀 수 있음
+    {
+        canSkillEntry = null;
+
+        if (condition == null || condition.CanActivate(owner, target))
+        {
+            canSkillEntry = this;
+            return true;
+        }
+        return false;
+    }
 }
 
 [CreateAssetMenu(fileName = "EnemySkillSet", menuName = "Skills/Enemy Skill Set")]
