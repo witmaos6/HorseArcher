@@ -148,7 +148,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &4091867675602982253
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -357,6 +357,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a71e971bf4ba79429f750a40e753d03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthPoint
-  maxHealth: 10
+  maxHealth: 100
   hitParticle: {fileID: 1669622433253185391, guid: 568f7ce031a750449a60043123038eb4, type: 3}
   hitSound: {fileID: 8300000, guid: 6b87b72fac92ff44596ded73546534fd, type: 3}

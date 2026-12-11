@@ -26,7 +26,7 @@ public class AttackCondition : EnemySkillCondition
             return true;
 
         Vector2 normalizedDirection = directionToTarget / Mathf.Sqrt(sqrDistance);
-        Vector2 forwardDirection = -owner.up; // 정면 기준이므로 right로 수정할 수 있음
+        Vector2 forwardDirection = -owner.up; // 현재는 정면이 -up이지만 추후에 변경할 수 있음
 
         Debug.DrawRay(owner.position, (Vector3)forwardDirection * 2f, Color.green);        // 코드가 쓰는 정면
         Debug.DrawRay(owner.position, (Vector3)normalizedDirection * 2f, Color.yellow);

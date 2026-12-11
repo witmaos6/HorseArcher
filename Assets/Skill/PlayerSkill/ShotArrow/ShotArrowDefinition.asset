@@ -21,6 +21,7 @@ MonoBehaviour:
   chargeFeatureDefinition:
     maxChargeTime: 1
   arrow: {fileID: 2179388248560363546, guid: 4428a82e876800548b4768416691a11b, type: 3}
+  shotArrowEvent: {fileID: 11400000, guid: adc1ae845e8f26d45a80ea10f7ed0ecd, type: 2}
   damage: 10
   castSize: {x: 1.2, y: 0.2}
   castDistance: 10

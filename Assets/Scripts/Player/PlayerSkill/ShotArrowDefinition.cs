@@ -20,6 +20,9 @@ public class ShotArrowDefinition : SkillDefinition
     [SerializeField] GameObject arrow;
     public GameObject Arrow => arrow;
 
+    [SerializeField] GameEvent shotArrowEvent;
+    public GameEvent ShotArrowEvent => shotArrowEvent;
+
     [Header("Hit")]
     [SerializeField] float damage = 10f;
     [SerializeField] private Vector2 castSize = new(1.2f, 0.2f);

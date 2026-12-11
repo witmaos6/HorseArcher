@@ -10,8 +10,8 @@ public class MeleeAttackExecutor : SkillExecutor
     private float previousNormalizedTime;
 
     AnimationEventReceiver receiver;
-    [SerializeField] string attackKey; // Definition으로 이전할 수 있음
-    [SerializeField] string finishedKey; // Definition으로 이전할 수 있음
+    [SerializeField] string attackKey = "MeleeAttack";
+    [SerializeField] string finishedKey = "Finished";
 
     Transform skillOwner;
 
@@ -37,7 +37,6 @@ public class MeleeAttackExecutor : SkillExecutor
 
         skillOwner = context.Transform;
         AnimationClip clip = meleeAttackDefinition.Clip;
-
         if (!SkillUtility.TryGetAnimator(skillOwner, clip, out playingAnimator))
         {
             Debug.LogWarning($"'{clip.name}'을 재생할 Animator를 찾지 못했습니다.", skillOwner);
@@ -69,7 +68,7 @@ public class MeleeAttackExecutor : SkillExecutor
 
     private void OnAttack()
     {
-        Vector3 forward = -skillOwner.up;
+        Vector3 forward = -skillOwner.up; // enum to direction으로 변경할 수 있음
         float skillOwnerForward = Mathf.Atan2(forward.y, forward.x) * Mathf.Rad2Deg;
         Collider2D collider2D = Physics2D.OverlapBox(skillOwner.position, meleeAttackDefinition.CastSize, skillOwnerForward, meleeAttackDefinition.TargetLayers);
 

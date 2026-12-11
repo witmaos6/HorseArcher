@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-// [CreateAssetMenu(fileName = "{DefinitionName}", menuName = "Skills/Skill Definition/{DefinitionName}")] CreateAssetMenu 이름 참조
+// [CreateAssetMenu(fileName = "{DefinitionName}", menuName = "Skills/Skill Definition/{DefinitionName}")]
+// CreateAssetMenu 이름 참조
 public abstract class SkillDefinition : ScriptableObject
 {
     public IEnumerable<SkillDefinitionFeature> GetFeatures()

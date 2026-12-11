@@ -10,9 +10,12 @@ public class EnemyMove : MonoBehaviour
     Rigidbody2D rb;
     Transform player;
 
+    EnemySkillController enemySkillController;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        enemySkillController = GetComponent<EnemySkillController>();
     }
 
     void Start()
@@ -32,7 +35,7 @@ public class EnemyMove : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(player != null)
+        if(player != null && enemySkillController.EnemyState == EnemyState.Alive)
         {
             // To do: 스킬 시전 중 제어 로직 추가 
             // 현재는 플레이어를 향해서 이동하는 로직만 있지만 수평 이동 로직 추가할 수 있음

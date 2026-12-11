@@ -20,5 +20,12 @@ MonoBehaviour:
       executor: {fileID: 11400000, guid: e747a55e7ccf1cc49a032ba3bfb89206, type: 2}
     weight: 1
     condition: {fileID: 11400000, guid: 4737f9b46e702c84981974cf28d14f2a, type: 2}
-  sensorSkills: []
+  sensorSkills:
+  - skillEntry:
+      skillID:
+        value: 1
+      definition: {fileID: 11400000, guid: 8f85977102185074790f315d990d4729, type: 2}
+      executor: {fileID: 11400000, guid: ac3ccb4a74b7cb542aa9fd6fb14ef320, type: 2}
+    weight: 1
+    condition: {fileID: 11400000, guid: 926b94745de3d4a45a248e35ce7c639d, type: 2}
   responseSkills: []

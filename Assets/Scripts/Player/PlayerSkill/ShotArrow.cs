@@ -133,6 +133,8 @@ public class ShotArrow : SkillExecutor
 
         CommitCooldown(definition, state);
 
+        GameEventManager.Raise(shotArrowDefinition.ShotArrowEvent);
+
         Transform skillOwner = context.Transform;
         AnimationClip clip = shotArrowDefinition.Clips[1];
         if (!SkillUtility.TryGetAnimator(skillOwner, clip, out playingAnimator))

@@ -6,7 +6,7 @@ public class HealthPoint : MonoBehaviour
     [Header("Health")]
     [SerializeField] float maxHealth = 10f;
 
-    private float health;
+    private float health = 0f;
 
     [Header("Effect")]
     [SerializeField] GameObject hitParticle;
@@ -21,6 +21,11 @@ public class HealthPoint : MonoBehaviour
         audioSource.playOnAwake = false;
         audioSource.spatialBlend = 1f;
         audioSource.rolloffMode = AudioRolloffMode.Linear;
+    }
+
+    private void Start()
+    {
+        health = maxHealth;
     }
 
     public void TakeDamage(float damage)

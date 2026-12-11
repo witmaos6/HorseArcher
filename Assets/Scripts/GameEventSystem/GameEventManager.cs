@@ -51,43 +51,43 @@ public static class GameEventManager
 
     // 반환값 없는 payload 이벤트
 
-    //public static void Subscribe<T>(ScriptableObject topic, Action<T> handler)
-    //{
-    //    if (topic == null || handler == null)
-    //        return;
+    public static void Subscribe(ScriptableObject topic, Action handler)
+    {
+        if (topic == null || handler == null)
+            return;
 
-    //    if (!payloadHandlers.ContainsKey(topic))
-    //        payloadHandlers[topic] = null;
+        if (!payloadHandlers.ContainsKey(topic))
+            payloadHandlers[topic] = null;
 
-    //    payloadHandlers[topic] =
-    //        Delegate.Combine(payloadHandlers[topic], handler);
-    //}
+        payloadHandlers[topic] =
+            Delegate.Combine(payloadHandlers[topic], handler);
+    }
 
-    //public static void Unsubscribe<T>(ScriptableObject topic, Action<T> handler)
-    //{
-    //    if (topic == null ||
-    //        handler == null ||
-    //        !payloadHandlers.ContainsKey(topic))
-    //    {
-    //        return;
-    //    }
+    public static void Unsubscribe(ScriptableObject topic, Action handler)
+    {
+        if (topic == null ||
+            handler == null ||
+            !payloadHandlers.ContainsKey(topic))
+        {
+            return;
+        }
 
-    //    Delegate updated = Delegate.Remove(payloadHandlers[topic], handler);
+        Delegate updated = Delegate.Remove(payloadHandlers[topic], handler);
 
-    //    if (updated == null)
-    //        payloadHandlers.Remove(topic);
-    //    else
-    //        payloadHandlers[topic] = updated;
-    //}
+        if (updated == null)
+            payloadHandlers.Remove(topic);
+        else
+            payloadHandlers[topic] = updated;
+    }
 
-    //public static void Raise<T>(ScriptableObject topic, T payload)
-    //{
-    //    if (topic == null)
-    //        return;
+    public static void Raise(ScriptableObject topic)
+    {
+        if (topic == null)
+            return;
 
-    //    if (payloadHandlers.TryGetValue(topic, out Delegate handler))
-    //        (handler as Action<T>)?.Invoke(payload);
-    //}
+        if (payloadHandlers.TryGetValue(topic, out Delegate handler))
+            handler?.DynamicInvoke();
+    }
 
 #if UNITY_EDITOR
     [UnityEditor.InitializeOnEnterPlayMode]

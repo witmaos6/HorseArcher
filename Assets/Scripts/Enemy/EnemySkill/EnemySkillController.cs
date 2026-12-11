@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-enum EnemyState
+public enum EnemyState
 {
-    Alive,
-    Skill,
-    Dead,
+    Alive = 0,
+    Dead = 1,
+    Skill = 2
 }
 
 [RequireComponent(typeof(CharacterSkillManager))]
@@ -15,13 +15,16 @@ public class EnemySkillController : MonoBehaviour
     private Transform playerTransform;
 
     [SerializeField] EnemySkillSet enemySkillSet;
-    [SerializeField] HashSet<GameEvent> ResponseEvent;
+    [SerializeField] List<GameEvent> responseEvent;
 
     CharacterSkillManager characterSkillManager;
 
-    List<EnemySkillEntry> attackSkillIdList = new List<EnemySkillEntry>();
+    List<EnemySkillEntry> attackSkillEntryList = new List<EnemySkillEntry>();
+    List<EnemySkillEntry> SensorSkillEntryList = new List<EnemySkillEntry>();
 
-    EnemyState enemyState = EnemyState.Alive;
+    EnemyState enemyState = EnemyState.Alive; // 별도의 State 컴포넌트로 이전할 수 있음
+    public EnemyState EnemyState { get { return enemyState; } }
+    public void SetState(EnemyState inEnemyState) {  enemyState = inEnemyState; }
 
     private void Awake()
     {
@@ -55,19 +58,33 @@ public class EnemySkillController : MonoBehaviour
         {
             playerTransform = outPlayerTransform;
         }
+
+        BindingResponeSkill();
+    }
+
+    void BindingResponeSkill()
+    {
+        foreach (EnemySkillEntry responseSkillEntry in enemySkillSet.Get(EnemySkillType.Response))
+        {
+            
+        }
     }
 
     void Update()
     {
-        if (playerTransform != null)
+        if (playerTransform != null && enemyState == EnemyState.Alive)
         {
             CheckAttackList();
+        }
+        if(playerTransform != null && enemyState == EnemyState.Alive)
+        {
+            CheckSensorList();
         }
     }
 
     void CheckAttackList()
     {
-        attackSkillIdList.Clear();
+        attackSkillEntryList.Clear();
 
         float totalWeights = 0f;
 
@@ -79,13 +96,13 @@ public class EnemySkillController : MonoBehaviour
 
                 if(characterSkillManager.CanActivateSkill(skillID))
                 {
-                    attackSkillIdList.Add(canSkillEntry);
+                    attackSkillEntryList.Add(canSkillEntry);
                     totalWeights += canSkillEntry.weight;
                 }
             }
         }
         
-        if(attackSkillIdList.Count > 0 && enemyState == EnemyState.Alive)
+        if(attackSkillEntryList.Count > 0)
         {
             RandomAttack(totalWeights);
         }
@@ -97,7 +114,7 @@ public class EnemySkillController : MonoBehaviour
         float currWeight = 0f;
         SkillID activateSkillId = -1;
 
-        foreach (EnemySkillEntry attackSkillEntry in attackSkillIdList)
+        foreach (EnemySkillEntry attackSkillEntry in attackSkillEntryList)
         {
             currWeight += attackSkillEntry.weight;
             if(random <= currWeight)
@@ -108,6 +125,54 @@ public class EnemySkillController : MonoBehaviour
         }
 
         if(activateSkillId >= 0)
+        {
+            characterSkillManager.TryActivateSkill(activateSkillId);
+        }
+    }
+
+    void CheckSensorList()
+    {
+        SensorSkillEntryList.Clear();
+
+        float totalWeights = 0f;
+
+        foreach (EnemySkillEntry sensorSkillEntry in enemySkillSet.Get(EnemySkillType.Sensor))
+        {
+            if (sensorSkillEntry.CanActivate(transform, playerTransform, out EnemySkillEntry canSkillEntry))
+            {
+                SkillID skillID = canSkillEntry.skillEntry.SkillID;
+
+                if (characterSkillManager.CanActivateSkill(skillID))
+                {
+                    SensorSkillEntryList.Add(canSkillEntry);
+                    totalWeights += canSkillEntry.weight;
+                }
+            }
+        }
+
+        if(SensorSkillEntryList.Count > 0)
+        {
+            RandomSensorSkill(totalWeights);
+        }
+    }
+
+    void RandomSensorSkill(float totalWeights)
+    {
+        float random = Random.Range(0, totalWeights);
+        float currWeight = 0f;
+        SkillID activateSkillId = -1;
+
+        foreach (EnemySkillEntry sensorSkillEntry in SensorSkillEntryList)
+        {
+            currWeight += sensorSkillEntry.weight;
+            if (random <= currWeight)
+            {
+                activateSkillId = sensorSkillEntry.skillEntry.SkillID;
+                break;
+            }
+        }
+
+        if (activateSkillId >= 0)
         {
             characterSkillManager.TryActivateSkill(activateSkillId);
         }

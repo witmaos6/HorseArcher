@@ -1,6 +1,7 @@
 using UnityEngine;
 
-// [CreateAssetMenu(fileName = "{ExecutorName}", menuName = "Skills/Skill Executor/{ExecutorName}")] CreateAssetMenu 이름 참조
+// [CreateAssetMenu(fileName = "{ExecutorName}", menuName = "Skills/Skill Executor/{ExecutorName}")]
+// CreateAssetMenu 이름 참조
 public abstract class SkillExecutor : ScriptableObject
 {
     public virtual bool CanActivateSkill(SkillState state)
