@@ -69,11 +69,15 @@ public sealed class CharacterSkillManager : MonoBehaviour
         return instance.IsActivate();
     }
 
-    public bool TryActivateSkill(SkillID id)
+    public bool TryActivateSkill(SkillID id, Action onEndSkill = null)
     {
         if (!TryGetSkill(id, out SkillInstance instance))
             return false;
 
+        if (onEndSkill != null)
+        {
+            instance.BindingEndSkill(onEndSkill);
+        }
         return instance.Activate(context);
     }
 

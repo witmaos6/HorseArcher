@@ -76,13 +76,6 @@ public class EvadeExecutor : SkillExecutor
         rb.AddForce(dashVelocity, ForceMode2D.Impulse);
 
         SkillUtility.PlayAnimation(skillOwner, clip);
-
-        // 임시
-        EnemySkillController enemySkillController = skillOwner.GetComponent<EnemySkillController>();
-        if (enemySkillController != null)
-        {
-            enemySkillController.SetState(EnemyState.Skill);
-        }
     }
 
     Vector2 RandomDashDirection()
@@ -115,13 +108,5 @@ public class EvadeExecutor : SkillExecutor
             receiver.Unsubscribe(finishedKey, OnFinished);
             receiver = null;
         }
-
-        // 임시
-        EnemySkillController enemySkillController = skillOwner.GetComponent<EnemySkillController>();
-        if (enemySkillController != null)
-        {
-            enemySkillController.SetState(EnemyState.Alive);
-        }
-        // To do: State 조정 필요
     }
 }

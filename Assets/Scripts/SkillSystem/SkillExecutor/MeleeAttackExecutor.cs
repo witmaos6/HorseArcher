@@ -102,7 +102,5 @@ public class MeleeAttackExecutor : SkillExecutor
             receiver.Unsubscribe(finishedKey, OnFinished);
             receiver = null;
         }
-
-        // To do: State 조정 필요
     }
 }

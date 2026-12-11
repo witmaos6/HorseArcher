@@ -1,9 +1,13 @@
+using System;
 using UnityEngine;
 
 // [CreateAssetMenu(fileName = "{ExecutorName}", menuName = "Skills/Skill Executor/{ExecutorName}")]
 // CreateAssetMenu 이름 참조
 public abstract class SkillExecutor : ScriptableObject
 {
+    public delegate void EndSkillDelegate();
+    public EndSkillDelegate endSkillDelegate;
+
     public virtual bool CanActivateSkill(SkillState state)
     {
         return !IsOnCooldown(state);
@@ -77,6 +81,7 @@ public abstract class SkillExecutor : ScriptableObject
         finally
         {
             state.End();
+            endSkillDelegate?.Invoke();
         }
     }
 

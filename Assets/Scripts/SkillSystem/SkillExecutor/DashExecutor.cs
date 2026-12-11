@@ -77,13 +77,6 @@ public class DashExecutor : SkillExecutor
         pendingState = state;
         pendingContext = context;
 
-        // 임시
-        EnemySkillController enemySkillController = skillOwner.GetComponent<EnemySkillController>();
-        if(enemySkillController != null)
-        {
-            enemySkillController.SetState(EnemyState.Skill);
-        }
-
         CommitCooldown(definition, state);
     }
 
@@ -93,13 +86,6 @@ public class DashExecutor : SkillExecutor
         {
             playingAnimator.Play(previousStateHash, 0, previousNormalizedTime);
             playingAnimator = null;
-        }
-
-        // 임시
-        EnemySkillController enemySkillController = skillOwner.GetComponent<EnemySkillController>();
-        if (enemySkillController != null)
-        {
-            enemySkillController.SetState(EnemyState.Alive);
         }
 
         EndSkill(pendingDefinition, pendingState, pendingContext);

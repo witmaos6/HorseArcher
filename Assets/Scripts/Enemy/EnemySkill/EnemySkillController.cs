@@ -126,7 +126,8 @@ public class EnemySkillController : MonoBehaviour
 
         if(activateSkillId >= 0)
         {
-            characterSkillManager.TryActivateSkill(activateSkillId);
+            enemyState = EnemyState.Skill;
+            characterSkillManager.TryActivateSkill(activateSkillId, SetStateAlive);
         }
     }
 
@@ -174,7 +175,13 @@ public class EnemySkillController : MonoBehaviour
 
         if (activateSkillId >= 0)
         {
-            characterSkillManager.TryActivateSkill(activateSkillId);
+            enemyState = EnemyState.Skill;
+            characterSkillManager.TryActivateSkill(activateSkillId, SetStateAlive);
         }
+    }
+
+    void SetStateAlive()
+    {
+        enemyState = EnemyState.Alive;
     }
 }

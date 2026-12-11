@@ -1,4 +1,5 @@
 using System;
+using static SkillExecutor;
 
 [Serializable]
 public sealed class SkillInstance
@@ -90,5 +91,10 @@ public sealed class SkillInstance
             return;
 
         Executor.EndSkill(Definition, State, context);
+    }
+
+    public void BindingEndSkill(Action action)
+    {
+        Executor.endSkillDelegate += () => action();
     }
 }

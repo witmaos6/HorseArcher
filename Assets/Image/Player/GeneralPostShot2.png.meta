@@ -1,16 +1,25 @@
 fileFormatVersion: 2
-guid: d8946bb6c089218429cbb64c4d1143ff
+guid: 15fef641346bbac459016c3f49d002da
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3723745903306261999
-    second: GeneralPostShot_0
+      213: -7993240787099742486
+    second: GeneralPostShot2_0
   - first:
-      213: -7978349929183856533
-    second: GeneralPostShot_1
+      213: 1913497917279646043
+    second: GeneralPostShot2_1
   - first:
-      213: 4937954281869960943
-    second: GeneralPostShot_2
+      213: 403936561347139933
+    second: GeneralPostShot2_2
+  - first:
+      213: -8656050657185710177
+    second: GeneralPostShot2_3
+  - first:
+      213: 4789510417261400376
+    second: GeneralPostShot2_4
+  - first:
+      213: -1696775372420958895
+    second: GeneralPostShot2_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -106,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: GeneralPostShot_0
+      name: GeneralPostShot2_0
       rect:
         serializedVersion: 2
         x: 0
@@ -121,14 +130,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 11a3d9784d8925cc0800000000000000
-      internalID: -3723745903306261999
+      spriteID: aee81c8aadd421190800000000000000
+      internalID: -7993240787099742486
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GeneralPostShot_1
+      name: GeneralPostShot2_1
       rect:
         serializedVersion: 2
         x: 682
@@ -143,19 +152,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b68bb31b205374190800000000000000
-      internalID: -7978349929183856533
+      spriteID: b5137e5b73c1e8a10800000000000000
+      internalID: 1913497917279646043
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: GeneralPostShot_2
+      name: GeneralPostShot2_2
       rect:
         serializedVersion: 2
-        x: 1364
+        x: 1407
         y: 0
-        width: 682
+        width: 639
         height: 682
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -165,8 +174,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fe66af7c143278440800000000000000
-      internalID: 4937954281869960943
+      spriteID: d5993e299221b9500800000000000000
+      internalID: 403936561347139933
       vertices: []
       indices: 
       edges: []
@@ -175,7 +184,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1e3bbbbd0827802459d90a52669b32a7
+    spriteID: 28dbf5621bbcb8548b849a7d9d34b2bb
     internalID: 0
     vertices: []
     indices: 
@@ -187,9 +196,9 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":682.0,"y":682.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      GeneralPostShot_0: -3723745903306261999
-      GeneralPostShot_1: -7978349929183856533
-      GeneralPostShot_2: 4937954281869960943
+      GeneralPostShot2_0: -7993240787099742486
+      GeneralPostShot2_1: 1913497917279646043
+      GeneralPostShot2_2: 403936561347139933
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
